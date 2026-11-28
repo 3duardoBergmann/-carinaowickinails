@@ -1,0 +1,8 @@
+# O projeto Next.js fica na subpasta "site" deste repositório.
+[build]
+  base = "site"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
