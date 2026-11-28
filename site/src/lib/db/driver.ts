@@ -135,19 +135,27 @@ export async function openDb(opts: { url?: string; dataDir?: string; memory?: bo
 export async function migrate(db: Db, migrationsDir: string, log = console.log): Promise<string[]> {
   const fs = await import('node:fs');
   const path = await import('node:path');
+  const files = fs.readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort();
+  return migrateList(
+    db,
+    files.map((name) => ({ name, sql: fs.readFileSync(path.join(migrationsDir, name), 'utf8') })),
+    log,
+  );
+}
+
+/** Aplica migrações já carregadas em memória (usado em ambientes sem disco). */
+export async function migrateList(db: Db, list: { name: string; sql: string }[], log = console.log): Promise<string[]> {
   await db.query(`create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())`);
   const done = new Set((await db.query<{ name: string }>(`select name from _migrations`)).map((r) => r.name));
-  const files = fs.readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort();
   const applied: string[] = [];
-  for (const f of files) {
-    if (done.has(f)) continue;
-    const sqlText = fs.readFileSync(path.join(migrationsDir, f), 'utf8');
+  for (const m of [...list].sort((a, b) => a.name.localeCompare(b.name))) {
+    if (done.has(m.name)) continue;
     await db.tx(async (q) => {
-      await q.exec(sqlText);
-      await q.query(`insert into _migrations (name) values ($1)`, [f]);
+      await q.exec(m.sql);
+      await q.query(`insert into _migrations (name) values ($1)`, [m.name]);
     });
-    applied.push(f);
-    log(`  ✓ ${f}`);
+    applied.push(m.name);
+    log(`  ✓ ${m.name}`);
   }
   return applied;
 }

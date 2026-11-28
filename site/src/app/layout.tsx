@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Montserrat, Inter } from 'next/font/google';
 import { business } from '@/content/business';
+import { DEMO } from '@/lib/demo';
 import './globals.css';
 
 const montserrat = Montserrat({
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image' },
   formatDetection: { telephone: false },
+  ...(DEMO ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -49,7 +51,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {DEMO && (
+          <p className="demo-badge" role="note">
+            Versão de demonstração: as reservas são fictícias e apagadas periodicamente
+          </p>
+        )}
+        {children}
+      </body>
     </html>
   );
 }

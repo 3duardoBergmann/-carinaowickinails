@@ -7,7 +7,12 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ];
 
+// Netlify sem banco configurado => modo demonstração (banco temporário em memória)
+const demoMode =
+  process.env.NEXT_PUBLIC_DEMO_MODE ?? (process.env.NETLIFY === 'true' && !process.env.DATABASE_URL ? '1' : '');
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_DEMO_MODE: demoMode },
   serverExternalPackages: ['@electric-sql/pglite', 'postgres'],
   poweredByHeader: false,
   images: { formats: ['image/avif', 'image/webp'] },

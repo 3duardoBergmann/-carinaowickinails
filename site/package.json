@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "sql:bundle": "node scripts/bundle-sql.mjs",
+    "predev": "node scripts/bundle-sql.mjs",
+    "prebuild": "node scripts/bundle-sql.mjs",
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",

@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { getAdmin, supabaseAuthEnabled } from '@/lib/auth/admin';
 import { LogoLockup } from '@/components/brand/Logo';
 import { LoginForm } from './LoginForm';
+import { DEMO, DEMO_ADMIN } from '@/lib/demo';
 import styles from '../admin.module.css';
 
 export const metadata: Metadata = { title: 'Entrar no painel', robots: { index: false, follow: false } };
@@ -20,9 +21,13 @@ export default async function LoginPage() {
         <h1 className={styles.cardTitle} style={{ textAlign: 'center' }}>
           Painel da agenda
         </h1>
-        <LoginForm />
+        <LoginForm defaults={DEMO ? { email: DEMO_ADMIN.email, password: DEMO_ADMIN.password } : undefined} />
         <p className={styles.muted} style={{ textAlign: 'center' }}>
-          {supabaseAuthEnabled() ? 'Acesso pelo Supabase Auth.' : 'Ambiente local: login com senha do painel.'}
+          {DEMO
+            ? `Demonstração: e-mail ${DEMO_ADMIN.email} · senha ${DEMO_ADMIN.password} (já preenchidos)`
+            : supabaseAuthEnabled()
+              ? 'Acesso pelo Supabase Auth.'
+              : 'Ambiente local: login com senha do painel.'}
         </p>
       </div>
     </main>

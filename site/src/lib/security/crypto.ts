@@ -7,6 +7,8 @@ const scrypt = promisify(_scrypt) as (pw: string, salt: Buffer, len: number) => 
 function secret(): string {
   const s = process.env.SESSION_SECRET;
   if (!s || s.length < 32) {
+    // demonstração: segredo fixo para a sessão valer em qualquer instância (dados fictícios e temporários)
+    if (process.env.NEXT_PUBLIC_DEMO_MODE === '1') return 'demo-mode-session-secret-carina-owicki-nails';
     if (process.env.NODE_ENV === 'production') throw new Error('SESSION_SECRET ausente ou curto (mínimo 32 caracteres).');
     return 'dev-only-secret-change-me-dev-only-secret';
   }
