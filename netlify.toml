@@ -6,3 +6,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Runtime oficial do Next.js no Netlify: gera as funções de servidor
+# (páginas dinâmicas, APIs, painel e proxy). Sem ele só os estáticos sobem.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
