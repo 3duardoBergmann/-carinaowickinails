@@ -1,0 +1,264 @@
+/* =====================================================================
+   Carina Owicki — design system
+   Paleta extraída da marca: borboleta #E69093, grafite do logotipo #737373,
+   fundos rosados das fotos do estúdio. Tipografia da marca: Montserrat.
+   ===================================================================== */
+
+:root {
+  --paper: #fbf7f4;
+  --paper-2: #f6eeea;
+  --blush: #f1e0da;
+  --blush-2: #ead2ca;
+  --rose: #e69093;          /* borboleta (cor oficial) */
+  --rose-strong: #d97a7f;
+  --rose-ink: #9e4f55;      /* rosa para texto, contraste AA sobre o papel */
+  --ink: #2f2a29;
+  --ink-2: #5e5654;
+  --ink-3: #8a817e;
+  --logo-gray: #737373;
+  --cocoa: #2a2321;
+  --cocoa-2: #3a302d;
+  --on-dark: #f6eeea;
+  --on-dark-2: #c9bab4;
+  --line: rgb(47 42 41 / 0.12);
+  --line-strong: rgb(47 42 41 / 0.22);
+  --success: #3f7a5a;
+  --danger: #b3423f;
+
+  --font-brand: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
+  --font-ui: var(--font-inter), 'Inter', system-ui, sans-serif;
+
+  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.18rem, 1.1rem + 0.35vw, 1.35rem);
+  --step-2: clamp(1.45rem, 1.3rem + 0.7vw, 1.85rem);
+  --step-3: clamp(1.9rem, 1.6rem + 1.4vw, 2.8rem);
+  --step-4: clamp(2.5rem, 1.9rem + 2.8vw, 4.25rem);
+  --step-5: clamp(3.1rem, 2rem + 5vw, 6rem);
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgb(47 42 41 / 0.06), 0 4px 14px rgb(47 42 41 / 0.06);
+  --shadow-2: 0 2px 6px rgb(47 42 41 / 0.06), 0 18px 48px -12px rgb(47 42 41 / 0.18);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+
+  --container: 76rem;           /* 1216px na base de 16px; cresce com a fonte raiz em 2K/4K */
+  --gutter: clamp(20px, 5vw, 64px);
+  --rail: 0px;                  /* espaço da navegação lateral */
+  --section-pad: clamp(72px, 11vh, 140px);
+
+  color-scheme: light;
+}
+
+@media (min-width: 1024px) {
+  :root { --rail: 88px; }
+}
+
+/* telas grandes: tudo escala na mesma proporção, o container acompanha */
+@media (min-width: 1920px) { html { font-size: 17px; } }
+@media (min-width: 2400px) { html { font-size: 20px; } }
+@media (min-width: 3200px) { html { font-size: 26px; } :root { --rail: 120px; } }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 24px;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-brand);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+p { margin: 0; text-wrap: pretty; }
+
+::selection { background: var(--rose); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--rose-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+input, textarea, select { caret-color: var(--rose-ink); }
+
+/* barra de rolagem discreta na cor da marca */
+* { scrollbar-width: thin; scrollbar-color: var(--blush-2) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--blush-2); border-radius: 10px; border: 3px solid var(--paper); }
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-pill);
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-out);
+  text-decoration: none;
+}
+.skip-link:focus { transform: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- layout ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@media (min-width: 1024px) {
+  .container { padding-left: max(var(--gutter), calc(var(--rail) + 16px)); padding-right: max(var(--gutter), calc(var(--rail) + 16px)); }
+}
+@media (min-width: 1500px) {
+  .container { padding-inline: var(--gutter); }
+}
+
+.section { padding-block: var(--section-pad); position: relative; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- botões ---------- */
+.btn {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 0.975rem;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 0.18s var(--ease-press), box-shadow 0.25s var(--ease-out), background-color 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hover-bg, rgb(255 255 255 / 0.14));
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-out);
+  border-radius: inherit;
+}
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-1); }
+  .btn:hover::before { transform: translateY(0); }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+}
+.btn:active { transform: translateY(0) scale(0.97); }
+.btn[disabled], .btn[aria-disabled='true'] { opacity: 0.45; pointer-events: none; }
+.btn-arrow { transition: transform 0.3s var(--ease-out); }
+
+.btn-rose { --bg: var(--rose); --fg: var(--ink); --hover-bg: rgb(255 255 255 / 0.22); }
+.btn-ghost {
+  --bg: transparent;
+  --fg: var(--ink);
+  --hover-bg: var(--blush);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.btn-light { --bg: var(--paper); --fg: var(--ink); --hover-bg: var(--blush); }
+.btn-small { min-height: 40px; padding: 0 18px; font-size: 0.9rem; }
+.btn-block { width: 100%; }
+
+/* link com sublinhado que se desenha */
+.link-draw {
+  position: relative;
+  text-decoration: none;
+  font-weight: 500;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.45s var(--ease-out);
+}
+@media (hover: hover) {
+  .link-draw:hover { background-size: 0% 1px; background-position: 100% 100%; }
+}
+
+/* ---------- campos ---------- */
+.field { display: grid; gap: 8px; }
+.field label { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+.field .hint { font-size: 0.82rem; color: var(--ink-2); }
+.field .error,
+.error { font-size: 0.85rem; color: var(--danger); }
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font-size: 16px; /* evita zoom no iOS */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:hover { border-color: var(--ink-3); }
+.input:focus { outline: none; border-color: var(--rose-ink); box-shadow: 0 0 0 4px rgb(230 144 147 / 0.25); }
+.input[aria-invalid='true'] { border-color: var(--danger); }
+textarea.input { min-height: 110px; resize: vertical; }
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+.box { display: grid; gap: 16px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-l); background: var(--paper); box-shadow: var(--shadow-1); max-width: 34rem; }
+.form { display: grid; gap: 16px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.list { display: grid; gap: 16px; }
+.h2 { font-size: var(--step-2); }
+.muted { color: var(--ink-2); }

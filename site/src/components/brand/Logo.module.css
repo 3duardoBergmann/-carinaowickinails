@@ -1,0 +1,39 @@
+/* Lockup posicionado em % da caixa 286 × 132 da logomarca original */
+.lockup {
+  position: relative;
+  display: block;
+  aspect-ratio: 286 / 132;
+  container-type: inline-size;
+  color: var(--logo-gray);
+}
+.art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.butterfly { transform-box: fill-box; transform-origin: 50% 50%; }
+
+.name,
+.role {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-brand);
+  font-weight: 300;
+  line-height: 1;
+  white-space: nowrap;
+}
+.name {
+  left: 14.69%;
+  width: 83.9%;
+  top: 55.4%;
+  font-size: 6.87cqw;
+  color: var(--logo-gray);
+}
+.role {
+  left: 33.9%;
+  width: 51.05%;
+  top: 70.7%;
+  font-size: 4.37cqw;
+  color: #9b9b9b;
+}
+.charMask { display: inline-block; overflow: hidden; padding-block: 0.08em; margin-block: -0.08em; }
+.char { display: inline-block; will-change: transform; }
+.space { display: inline-block; width: 0.32em; }

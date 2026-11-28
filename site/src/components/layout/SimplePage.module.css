@@ -1,0 +1,10 @@
+.top { padding-block: 20px; }
+.back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-family: var(--font-brand); letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.8rem; color: var(--logo-gray); }
+.mark { width: 30px; color: var(--rose); transition: transform 0.4s var(--ease-out); }
+@media (hover: hover) {
+  .back:hover .mark { transform: rotate(-8deg) scale(1.06); }
+}
+.main { min-height: 70vh; padding-block: clamp(24px, 6vh, 64px) clamp(64px, 10vh, 120px); background: var(--paper-2); }
+.inner { display: grid; gap: 20px; max-width: calc(52rem + var(--gutter) * 2); }
+.title { font-size: var(--step-4); }
+.lede { color: var(--ink-2); max-width: 56ch; }

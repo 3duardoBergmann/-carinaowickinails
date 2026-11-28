@@ -1,0 +1,55 @@
+.card {
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius-l);
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+}
+.card[data-status='cancelled'] { opacity: 0.75; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.when { font-family: var(--font-brand); font-size: var(--step-2); line-height: 1.15; }
+.time { color: var(--ink-2); }
+.status {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: #e6f1ea;
+  color: var(--success);
+}
+.status[data-status='cancelled'] { background: #f6e3e2; color: var(--danger); }
+.status[data-status='completed'], .status[data-status='no_show'] { background: var(--paper-2); color: var(--ink-2); }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.items small { display: block; color: var(--ink-2); }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--line-strong); color: var(--ink-2); }
+.total strong { font-family: var(--font-brand); font-size: var(--step-1); color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.note { color: var(--ink-2); font-size: 0.92rem; }
+.panel { display: grid; gap: 16px; padding: 18px; border-radius: 16px; background: var(--paper-2); }
+.ok { padding: 12px 14px; border-radius: 12px; background: #e6f1ea; color: var(--success); }
+.err { padding: 12px 14px; border-radius: 12px; background: #fbeceb; color: var(--danger); }
+.policy { font-size: 0.85rem; color: var(--ink-2); }
+.resGrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 680px) {
+  .resGrid { grid-template-columns: 1fr; }
+}
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; align-content: start; }
+.slots .note { grid-column: 1 / -1; }
+.slot {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.slot[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }

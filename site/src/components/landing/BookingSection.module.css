@@ -1,0 +1,14 @@
+.booking { background: var(--blush); }
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 16px 48px;
+  margin-bottom: clamp(28px, 5vh, 48px);
+}
+.title { font-size: var(--step-4); }
+.lede { color: var(--ink-2); max-width: 44ch; justify-self: end; }
+@media (max-width: 860px) {
+  .head { grid-template-columns: 1fr; }
+  .lede { justify-self: start; }
+}

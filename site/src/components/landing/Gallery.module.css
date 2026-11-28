@@ -1,0 +1,62 @@
+.gallery {
+  background: var(--blush);
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 36px);
+  height: 100svh;
+  padding-left: max(var(--gutter), calc(var(--rail) + 24px));
+  padding-right: 8vw;
+  width: max-content;
+  will-change: transform;
+}
+.intro {
+  flex: 0 0 auto;
+  width: min(30rem, 34vw);
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  margin-right: clamp(24px, 4vw, 72px);
+}
+.title { font-size: var(--step-4); }
+.lede { color: var(--ink-2); max-width: 30ch; }
+
+.shot {
+  flex: 0 0 auto;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--blush-2);
+}
+.shot img { width: 116%; max-width: none; height: 100%; margin-left: -8%; object-fit: cover; }
+.shot[data-shape='tall'] { height: 74vh; aspect-ratio: 3 / 4; }
+.shot[data-shape='square'] { height: 56vh; aspect-ratio: 1; align-self: flex-end; margin-bottom: 9vh; }
+.shot[data-shape='wide'] { height: 50vh; aspect-ratio: 5 / 4; align-self: flex-start; margin-top: 11vh; }
+
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .gallery { padding-block: var(--section-pad); }
+  .track {
+    width: auto;
+    height: auto;
+    align-items: stretch;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-right: var(--gutter);
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .intro { width: min(78vw, 22rem); align-content: center; scroll-snap-align: start; margin-right: 8px; }
+  .shot,
+  .shot[data-shape] {
+    height: auto;
+    width: min(74vw, 22rem);
+    aspect-ratio: 4 / 5;
+    align-self: center;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .shot img { width: 100%; margin: 0; }
+}

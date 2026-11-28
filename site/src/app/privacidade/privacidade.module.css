@@ -1,0 +1,5 @@
+.prose { display: grid; gap: 14px; max-width: 68ch; padding: clamp(20px, 3vw, 40px); border-radius: var(--radius-l); background: var(--paper); }
+.prose h2 { font-size: var(--step-1); font-weight: 400; margin-top: 16px; }
+.prose ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.prose p, .prose li { color: var(--ink-2); }
+.prose strong { color: var(--ink); font-weight: 600; }

@@ -1,0 +1,26 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  background: var(--blush);
+  clip-path: inset(0% 0% 0% 0%);
+  cursor: pointer;
+}
+:global(html[data-intro='play']) .intro { display: grid; }
+
+.logo { width: min(620px, 82vw); will-change: transform, opacity; }
+
+.skip {
+  position: absolute;
+  right: clamp(16px, 4vw, 40px);
+  bottom: clamp(16px, 4vh, 40px);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}

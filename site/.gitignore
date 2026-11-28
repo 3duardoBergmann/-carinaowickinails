@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.data/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+_raw/
+_*.png
+_*.jpg
+.taste-skill/
+shots/
