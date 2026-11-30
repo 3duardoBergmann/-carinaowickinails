@@ -15,9 +15,9 @@ export const SVC = {
   spa: '5e1f0a11-0000-4000-8000-000000000011',
 };
 
-/** Pula a abertura animada (já vista nesta sessão). */
+/** Desliga a abertura animada (só para os testes automatizados). */
 export async function skipIntro(page: Page) {
-  await page.addInitScript(() => sessionStorage.setItem('co-intro', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('co-intro-off', '1'));
 }
 
 let phoneSeq = Math.floor(Math.random() * 9000);
@@ -56,10 +56,19 @@ export async function pickDay(scope: Locator, iso: string) {
   const month = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(utc);
   const title = month.charAt(0).toUpperCase() + month.slice(1);
   const label = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(utc);
-  for (let i = 0; i < 4; i++) {
-    if (await scope.getByText(title, { exact: true }).isVisible()) break;
-    await scope.getByRole('button', { name: 'Próximo mês' }).click();
-    await scope.page().waitForTimeout(300);
+  // o calendário pode pular sozinho para o primeiro mês com horário: espera assentar
+  // e anda para frente ou para trás conforme o mês exibido
+  const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const target = y * 12 + (m - 1);
+  const calendar = scope.locator('[aria-busy]').filter({ has: scope.page().getByRole('grid') }).first();
+  for (let i = 0; i < 8; i++) {
+    await expect(calendar).toHaveAttribute('aria-busy', 'false');
+    await scope.page().waitForTimeout(250);
+    const shown = (await calendar.locator('p[aria-live]').innerText()).trim().toLowerCase();
+    const [mn, , yr] = shown.split(' ');
+    const current = Number(yr) * 12 + MONTHS.indexOf(mn);
+    if (current === target) break;
+    await scope.getByRole('button', { name: current < target ? 'Próximo mês' : 'Mês anterior' }).click();
   }
   await expect(scope.getByText(title, { exact: true })).toBeVisible();
   const cell = scope.getByRole('gridcell', { name: label, exact: true });

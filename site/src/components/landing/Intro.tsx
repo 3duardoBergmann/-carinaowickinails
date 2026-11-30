@@ -13,7 +13,7 @@ export const INTRO_DONE = 'co:intro-done';
 /**
  * Abertura: o floreio do "C" é escrito, a borboleta bate as asas, o nome sobe
  * letra a letra e a cortina rosada sobe revelando a página.
- * Roda uma vez por sessão; some de imediato com movimento reduzido.
+ * Roda a cada carregamento da página inicial; some de imediato com movimento reduzido.
  */
 export function Intro() {
   const root = useRef<HTMLDivElement>(null);
@@ -24,9 +24,6 @@ export function Intro() {
       const html = document.documentElement;
       const finish = () => {
         html.dataset.intro = 'done';
-        try {
-          sessionStorage.setItem('co-intro', '1');
-        } catch {}
         window.dispatchEvent(new Event(INTRO_DONE));
         window.__lenis?.start();
       };

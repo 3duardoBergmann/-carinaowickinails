@@ -2,16 +2,24 @@ import { expect, test } from '@playwright/test';
 import { CARINA, SVC, firstOpenDay, pickCarinaIfAsked, pickDay, skipIntro, slotsOn, testPhone } from './helpers';
 
 test.describe('agendamento pelo site', () => {
-  test('abertura animada roda uma vez e revela a página', async ({ page }) => {
+  test('abertura animada roda a cada carregamento e o recarregar volta ao início', async ({ page }) => {
     await page.goto('/');
     const overlay = page.locator('[data-intro-overlay]');
     await expect(overlay).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-intro', 'done', { timeout: 15_000 });
     await expect(overlay).toBeHidden();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('borboleta');
+
+    // rola até uma seção (com #hash na URL) e recarrega
+    await page.getByRole('link', { name: 'Serviços', exact: true }).first().click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-intro', 'done');
-    await expect(overlay).toBeHidden();
+    await expect(page.locator('html')).toHaveAttribute('data-intro', 'play');
+    await expect(overlay).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    expect(new URL(page.url()).hash).toBe('');
+    await expect(page.locator('html')).toHaveAttribute('data-intro', 'done', { timeout: 15_000 });
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
 
   test('fluxo completo com dois serviços, link de gestão, reagendamento e cancelamento', async ({ page, request }) => {

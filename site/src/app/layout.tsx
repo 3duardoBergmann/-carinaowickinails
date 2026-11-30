@@ -42,8 +42,13 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
-/** Decide antes da primeira pintura se a abertura animada roda (uma vez por sessão). */
-const bootScript = `(()=>{try{var d=document.documentElement;d.classList.add('js');var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var seen=sessionStorage.getItem('co-intro');d.dataset.intro=(!r&&!seen&&location.pathname==='/')?'play':'skip';}catch(e){}})();`;
+/**
+ * Roda antes da primeira pintura:
+ * - ao recarregar, a página volta ao início (sem restaurar a rolagem nem pular para #seção);
+ * - a abertura animada toca em todo carregamento da página inicial
+ *   (exceto com movimento reduzido ou nos testes automatizados, via co-intro-off).
+ */
+const bootScript = `(()=>{try{var d=document.documentElement;d.classList.add('js');if('scrollRestoration' in history)history.scrollRestoration='manual';var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'){if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);}var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var off=sessionStorage.getItem('co-intro-off');d.dataset.intro=(!r&&!off&&location.pathname==='/')?'play':'skip';}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

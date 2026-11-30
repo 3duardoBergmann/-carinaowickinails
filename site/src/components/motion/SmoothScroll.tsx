@@ -38,6 +38,10 @@ export function SmoothScroll() {
     let lenis: Lenis | undefined;
     let tick: ((t: number) => void) | undefined;
 
+    // ao recarregar, sempre começa do topo (o script de boot já cuida do hash e da restauração)
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type === 'reload') window.scrollTo(0, 0);
+
     if (!reduce) {
       lenis = new Lenis({
         duration: 1.15,
