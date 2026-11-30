@@ -10,6 +10,13 @@ gsap.registerPlugin(useGSAP);
 
 export const INTRO_DONE = 'co:intro-done';
 
+declare global {
+  interface Window {
+    /** estado da abertura definido pelo script de boot (play | skip | done) */
+    __coIntro?: string;
+  }
+}
+
 /**
  * Abertura: o floreio do "C" é escrito, a borboleta bate as asas, o nome sobe
  * letra a letra e a cortina rosada sobe revelando a página.
@@ -22,8 +29,14 @@ export function Intro() {
     () => {
       const el = root.current!;
       const html = document.documentElement;
+      // Se o React precisar recriar o <html> (ex.: HTML alterado pela hospedagem ou por
+      // extensões do navegador), os atributos do script de boot somem: restaura antes de pintar.
+      if (window.__coIntro) {
+        html.classList.add('js');
+        if (html.dataset.intro !== window.__coIntro) html.dataset.intro = window.__coIntro;
+      }
       const finish = () => {
-        html.dataset.intro = 'done';
+        html.dataset.intro = window.__coIntro = 'done';
         window.dispatchEvent(new Event(INTRO_DONE));
         window.__lenis?.start();
       };
